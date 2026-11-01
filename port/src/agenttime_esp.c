@@ -68,5 +68,8 @@ struct tm* get_gmtime(time_t* currentTime)
 
 char* get_ctime(time_t* timeToGet)
 {
-    return NULL;
+    // consolelogger_log() prints this with "%.24s" and newlib reads it with memchr(), so NULL
+    // panicked on every LogError. ESP_LOG output is already timestamped, so no clock is needed.
+    static char no_time[] = "-";
+    return no_time;
 }
